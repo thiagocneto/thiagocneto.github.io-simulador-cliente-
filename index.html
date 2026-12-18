@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulador Cliente</title>
+<title>Simulador Cliente · Teste (dados fictícios)</title>
 <meta name="claude:search" content="Simulador de sell in, estoque e SIT (dias de estoque) por cliente, no estilo de um relatório Power BI. O usuário filtra outlook, canal, marca e clientes, define o SIT alvo ou o sell in alvo mês a mês e vê o novo sell in, o estoque e o SIT resultantes, com cartões, gráfico combinado e matriz editável.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eaeaea,#1b1a19);--card:light-dark(#fff,#252423);--ink:light-dark(#252423,#f3f2f1);--mut:light-dark(#605e5c,#b3b0ad);--ln:light-dark(#e1dfdd,#3b3a39);--blue:#118dff;--navy:light-dark(#12239e,#6f8cff);--or:#e66c37;--neg:light-dark(#c4314b,#ff7a8a);--pos:light-dark(#0b7a3e,#5fd38d);--soft:light-dark(#f3f2f1,#2d2c2b);--so:light-dark(#2a8c82,#5cc8bc);--sitl:light-dark(#8a2c0d,#ffb48f)}
@@ -25,14 +25,18 @@ nav{display:flex;gap:2px;flex-wrap:wrap}
 .clr:hover{background:#ffe9df}
 nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:#fff;padding:8px 12px;min-height:40px;cursor:pointer;opacity:.8}
 nav button[aria-selected=true]{border-color:var(--or);opacity:1;font-weight:600}
+header .tlogo{width:46px;height:46px;border-radius:12px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;letter-spacing:.5px;box-shadow:0 3px 0 #1e3a8a}.teste{background:#fde68a;color:#78350f;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:3px;letter-spacing:.3px}.faixa-teste{background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d;text-align:center;font-size:13px;padding:6px 12px}
 </style>
+<div class="faixa-teste">⚠️ <b>Versão de teste</b> · todos os dados (clientes, marcas, produtos e valores) são <b>fictícios</b>, gerados aleatoriamente para demonstração.</div>
 <header>
-  <img src="data:image/png;base64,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" alt="Galderma" style="height:56px;width:auto;display:block;margin:-6px 0">
-  <div style="border-left:1px solid #ffffff40;padding-left:18px"><h1>Simulador Cliente</h1><p id="sub">Carregando a base…</p></div>
+  <div class="tlogo" aria-hidden="true">SC</div>
+  <div style="border-left:1px solid #ffffff40;padding-left:18px"><h1>Simulador Cliente <span class="teste">TESTE · dados fictícios</span></h1><p id="sub">Carregando a base…</p></div>
   <button id="rs" class="clr" title="Remove todos os ajustes de SIT e sell in e volta ao outlook original">Limpar · voltar ao original</button>
   <nav role="tablist">
-    <button role="tab" data-mode="sit" aria-selected="true">Simulação por SIT</button>
-    <button role="tab" data-mode="si" aria-selected="false">Simulação por Sell in</button>
+    <button role="tab" data-mode="so" aria-selected="false">1. Sell Out Invoice</button>
+    <button role="tab" data-mode="sit" aria-selected="true">2. Simulação por SIT</button>
+    <button role="tab" data-mode="si" aria-selected="false">3. Simulação Sell In Invoice</button>
+    <button id="helpb" aria-expanded="false" style="border-bottom-color:transparent">Instruções</button>
   </nav>
 </header>
 
@@ -68,21 +72,33 @@ details.sl summary span{color:var(--mut);font-size:12px;text-align:end;overflow:
     <label class="l" style="display:block">Arquivo da base (.xlsx ou .csv)<input type="file" id="ifile" accept=".xlsx,.csv,.txt" style="width:100%;font-size:14px;margin-top:4px"></label>
     <label class="l" style="display:block">Nome do cenário<input type="text" id="iname" placeholder="ex.: 2027 | Jan Actual Signoff" style="width:100%;min-height:36px;border:1px solid var(--ln);background:var(--card);padding:4px 8px;font-size:16px;margin-top:4px"></label>
     <button class="btn p" id="ibtn">Importar e salvar</button>
+    <button class="btn hsv" id="hsv1" title="Grava os cenários direto no arquivo do simulador (Edge ou Chrome)">Salvar no arquivo do simulador</button>
+    <button class="btn" id="hbx1">Baixar simulador atualizado (.html)</button>
     <p id="imsg" style="margin:0;font-size:13px"></p>
     <div id="ilist" style="display:grid;gap:4px"></div>
-    <p style="margin:0;font-size:12px;color:var(--mut)">Mesmas 22 colunas do Hi-Lo (aba BaseProjeção). Marca, tipo e status vêm do cadastro pelo código consolidado; canal e tipo de cliente pelo nome do cliente. Um nome que já existe é substituído. Arquivo .xlsb: salve antes como .xlsx ou .csv no Excel.</p>
+    <p style="margin:0;font-size:12px;color:var(--mut)">Mesmas 22 colunas do Hi-Lo (aba BaseProjeção). Marca, tipo e status vêm do cadastro pelo código consolidado; canal e tipo de cliente pelo nome do cliente. Um nome que já existe é substituído. Arquivo .xlsb: salve antes como .xlsx ou .csv no Excel. Para guardar os cenários no próprio arquivo (como no Hi-Lo), clique em <b>Baixar simulador atualizado</b> e substitua o Simulador_Cliente_Teste.html na pasta da rede.</p>
   </div></details>
   <div><label class="l">Medida</label><div class="seg" id="med"><button data-m="V" aria-pressed="true">Invoice (R$)</button><button data-m="U" aria-pressed="false">Unidades</button></div></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div><label class="l" for="fst">Simular de</label><select id="fst"></select></div><div><label class="l" for="fen">até</label><select id="fen"></select></div></div>
+  <div id="sobox" style="display:grid;gap:6px;border:1px solid var(--ln);border-left:3px solid var(--or);padding:8px;border-radius:2px">
+    <p id="sostat" style="margin:0;font-size:13px"></p>
+    <div id="sobtns" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p" id="sosave">Salvar sell out</button><button class="btn" id="soorig">Voltar ao sell out original</button></div>
+  </div>
+  <div class="row2" id="qsorow">
+    <div><label class="l" for="qso">Sell out invoice: % sobre o base (clientes filtrados, meses simulados)</label><input id="qso" type="number" step="0.5" placeholder="ex.: 5"></div>
+    <button class="btn p" id="qsoa">Aplicar</button>
+  </div>
   <div class="row2" id="quick">
     <div><label class="l" for="qv" id="qlab">SIT alvo (dias) para os clientes filtrados</label><input id="qv" type="number" step="1" min="0" placeholder="ex.: 60"></div>
     <button class="btn p" id="qa">Aplicar</button>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="ex">Copiar CSV</button><button class="btn" id="dl">Baixar CSV</button></div>
   <details class="sl" id="savebox" open><summary><b>Cenário simulado</b><span>salvar · extrair</span></summary><div class="opts" style="max-height:none;display:grid;gap:8px;padding-top:8px">
-    <label class="l" style="display:block">Nome do cenário simulado<input type="text" id="sname" placeholder="ex.: 2027 | Pós Signoff · SIT 50" style="width:100%;min-height:36px;border:1px solid var(--ln);background:var(--card);padding:4px 8px;font-size:16px;margin-top:4px"></label>
+    <label class="l" style="display:block">Nome do cenário simulado<input type="text" id="sname" placeholder="ex.: 2027 | Teste · SIT 50" style="width:100%;min-height:36px;border:1px solid var(--ln);background:var(--card);padding:4px 8px;font-size:16px;margin-top:4px"></label>
     <button class="btn p" id="ssave">Salvar cenário simulado</button>
     <button class="btn" id="sexp">Extrair cenário (22 colunas, .csv)</button>
+    <button class="btn hsv" id="hsv2" title="Grava os cenários direto no arquivo do simulador (Edge ou Chrome)">Salvar no arquivo do simulador</button>
+    <button class="btn" id="hbx2">Baixar simulador atualizado (.html)</button>
     <p id="smsg" style="margin:0;font-size:13px"></p>
     <p style="margin:0;font-size:12px;color:var(--mut)">Os dois usam o cenário inteiro do outlook escolhido, com os ajustes da aba aberta e sem os filtros. Na medida que você não simulou (unidades ou R$), a mudança é convertida pelo preço médio de cada SKU no mês.</p>
   </div></details>
@@ -105,6 +121,37 @@ details.sl summary span{color:var(--mut);font-size:12px;text-align:end;overflow:
 .leg i{display:inline-block;width:12px;height:10px;margin-inline-end:5px;vertical-align:-1px}
 #ch{width:100%;height:340px;display:block}
 </style>
+<section id="help" class="vis" hidden>
+<style>#help h3{margin:0 0 8px}#help ol{margin:0;padding-left:20px;display:grid;gap:6px}#help .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}#help .c{border:1px solid var(--ln);border-top:3px solid var(--or);border-radius:2px;padding:10px 12px}#help .c b.t{display:block;margin-bottom:6px;font-size:15px}#help p{margin:8px 0 0;font-size:13px;color:var(--mut)}</style>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Instruções</h3><button class="btn" id="helpx">Fechar</button></div>
+<div class="g">
+  <div class="c"><b class="t">Antes de começar</b><ol>
+    <li>No painel à esquerda, escolha o <b>Cenário</b>, a <b>Medida</b> (Invoice R$ ou Unidades) e os meses em <b>Simular de / até</b>.</li>
+    <li>Use os <b>Filtros</b> (canal, marca, BU, SKU, cliente…) para definir o grupo que vai simular.</li>
+    <li>Para trocar a base, use <b>Importar base (22 colunas)</b>.</li></ol></div>
+  <div class="c"><b class="t">1. Sell Out Invoice (opcional)</b><ol>
+    <li>Se não quiser mudar o sell out, pule para o passo 2.</li>
+    <li>No <b>Resumo por cliente</b>, escolha <b>por valor</b> (muda o total do grupo) ou <b>por participação %</b> (mantém o total e redistribui entre os clientes).</li>
+    <li>Digite nos campos azuis. Para o grupo todo, use <b>% sobre o base</b> no painel.</li>
+    <li>Clique em <b>Salvar sell out</b>. Sem salvar, os passos 2 e 3 usam o sell out original.</li></ol></div>
+  <div class="c"><b class="t">2. Simulação por SIT</b><ol>
+    <li>Digite o <b>SIT alvo</b> na matriz (total ou cliente), no resumo por cliente ou em <b>Aplicar</b> (todos os meses).</li>
+    <li>O simulador calcula o <b>sell in</b> e o <b>estoque</b>. Para reduzir o SIT, tira primeiro de quem está acima de 45 dias.</li>
+    <li>Os meses seguintes mantêm o sell in original e recebem o estoque que sobrou ou faltou.</li>
+    <li>Se o alvo não couber, fica no mais próximo e o aviso em vermelho mostra o valor.</li></ol></div>
+  <div class="c"><b class="t">3. Simulação Sell In Invoice</b><ol>
+    <li>Digite o <b>sell in</b> do mês (total ou cliente) ou um <b>%</b> sobre o base em Aplicar.</li>
+    <li>O valor é rateado pelos SKUs pelo sell in original. O estoque e o SIT são recalculados.</li>
+    <li>Valores que deixariam sell in ou estoque negativos são recusados, com o limite possível.</li></ol></div>
+  <div class="c"><b class="t">Salvar e compartilhar</b><ol>
+    <li><b>Salvar cenário simulado</b>: dê um nome e guarde o resultado como novo cenário.</li>
+    <li><b>Extrair cenário (22 colunas)</b>: gera o .csv no formato da base, para o Hi-Lo ou o Excel.</li>
+    <li><b>Salvar no arquivo do simulador</b> (Edge ou Chrome): grava os cenários salvos direto no arquivo da pasta da rede/OneDrive. Na 1ª vez, escolha o próprio arquivo do simulador e confirme “Substituir”. Quem abrir o mesmo arquivo ou link (F5) já vê o último cenário.</li>
+    <li><b>Baixar simulador atualizado</b>: alternativa manual — baixa o .html com os cenários; substitua o arquivo na pasta da rede.</li>
+    <li><b>Limpar · voltar ao original</b> (topo): apaga os ajustes.</li></ol></div>
+</div>
+<p>Regras: SIT = estoque ÷ SO médio × 30, na posição final de cada mês; SO médio = média do sell out do mês e dos 2 anteriores. Rateios pelos SKUs seguem o plano original (sell out ou sell in do mês). Marca e BU são a soma dos SKUs.</p>
+</section>
 <p id="fat" style="margin:0;font-size:14px"></p>
 <p id="warn" role="alert" style="margin:0;font-size:14px;font-weight:600;color:var(--neg)"></p>
 <section class="cards" id="cards"></section>
@@ -156,17 +203,19 @@ tr.sel td{background:light-dark(#deecf9,#1f3550)}
 </main>
 </div>
 
+<script id="dados" type="application/json"></script>
 <script>
 {
+const TPL='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D,S={o:0,med:'V',mode:'sit',start:1,foc:'__T',clamp:false,f:{},per:'0-11'},E={},cq='';
 const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const PER=[['Ano',[['0-11','Ano inteiro']]],['Trimestre',[0,1,2,3].map(q=>[`${q*3}-${q*3+2}`,`Q${q+1}`])],['Mês',MESL.map((m,i)=>[`${i}-${i}`,m[0].toUpperCase()+m.slice(1)])],['Acumulado',MESL.slice(1,11).map((m,i)=>[`0-${i+1}`,`Jan a ${m}`])]];
-const SK='simcli.v8';
-const save=()=>{try{localStorage.setItem(SK,JSON.stringify({E,S:{on:D&&D.dims.o[S.o],med:S.med,mode:S.mode,start:S.start,end:S.end,clamp:S.clamp,f:S.f,per:S.per,grp:S.grp,met:S.met}}))}catch(e){}};
-const OPAD='2027 | Nov Actual Pós Signoff Nov';
+const SK='simcli.v8-teste';
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify({arq:D&&D.salvoEm||'',E,S:{on:D&&D.dims.o[S.o],med:S.med,mode:S.mode,start:S.start,end:S.end,clamp:S.clamp,f:S.f,per:S.per,grp:S.grp,met:S.met,soView:S.soView}}))}catch(e){}};
+const OPAD='2027 | Cenário Teste (fictício)';
 const SL=[['canal','Canal'],['tcli','Tipo de cliente'],['cat','Categoria'],['bu','BU'],['m','Marca'],['p','Produto (SKU)'],['c','Cliente'],['t','Tipo (Regular/Kit)'],['x','Exceção'],['s','Status marca']];
 
 function attrs(){
@@ -179,11 +228,13 @@ function attrs(){
 }
 function fillO(){$('#fo').innerHTML=D.dims.o.map((o,i)=>`<option value="${i}">${esc(o)}${D.imp&&D.imp.has(o)?' (importado)':''}</option>`).join('');$('#fo').value=S.o}
 function init(d){
-  D=d;D.base0=D.s.length;D.imp=new Set();attrs();
+  const{cenarios:emb,abrir,salvoEm,...raw}=d;D=d;D.salvoEm=salvoEm||'';D.rawTxt=JSON.stringify(raw);D.emb=emb||{};D.cenSeries={};D.base0=D.s.length;D.imp=new Set();attrs();
   S.o=Math.max(0,D.dims.o.indexOf(OPAD)); S.f={s:['Ativa']};
   try{let z=JSON.parse(localStorage.getItem(SK)||'null'),mig=false;if(!z){z=JSON.parse(localStorage.getItem('simcli.v7')||'null');mig=!!z}
     if(z){E=mig?{}:(z.E||{});const zs=z.S||{};delete zs.o;Object.assign(S,zs);
       if(!/^\d+-\d+$/.test(S.per||''))S.per='0-11'}}catch(e){}
+  // arquivo gravado depois do estado local: abre no cenário que quem salvou estava vendo
+  try{const z=JSON.parse(localStorage.getItem(SK)||'null');if(abrir&&(!z||z.arq!==D.salvoEm))S.on=abrir}catch(e){if(abrir)S.on=abrir}
   S.o=Math.max(0,D.dims.o.indexOf(S.on||OPAD));if(S.o<0)S.o=0;
   fillO();
   $('#fst').innerHTML=$('#fen').innerHTML=MES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
@@ -199,6 +250,7 @@ function sync(){
   S.end=S.end||12;if(S.end<S.start)S.end=S.start;$('#fo').value=S.o;$('#fst').value=S.start;$('#fen').value=S.end;S.clamp=false;
   for(const b of document.querySelectorAll('#med button'))b.setAttribute('aria-pressed',b.dataset.m===S.med);
   for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.mode===S.mode);
+  $('#quick').hidden=S.mode==='so';$('#qsorow').hidden=$('#sobtns').hidden=S.mode!=='so';
   $('#qlab').textContent=S.mode==='sit'?'SIT alvo (dias) do total filtrado, nos meses simulados':'Sell in mensal: % sobre o base, clientes filtrados';
   $('#qv').placeholder=S.mode==='sit'?'ex.: 60':'ex.: -10';
   for(const d of document.querySelectorAll('details.sl')){const k=d.dataset.k,sel=S.f[k];
@@ -209,36 +261,46 @@ const key=()=>`${D.dims.o[S.o]}|${S.med}|${S.mode}`;
 const ed=()=>E[key()]||(E[key()]={});
 const zero=()=>Array(12).fill(0);
 
+const soK=s=>D.dims.o[S.o]+'|'+s,stG=s=>E[soK(s)]||(E[soK(s)]={});
+const edSO=()=>S.mode==='so'?stG('SO'):stG('SOS'); // passo 1 edita o rascunho; passos 2 e 3 usam o sell out salvo
+const soDirty=()=>JSON.stringify(stG('SO'))!==JSON.stringify(stG('SOS'));
+const soCount=s=>Object.values(stG(s)).reduce((a,o)=>a+Object.keys(o).length,0);
+function price(v,m,off,oth){for(const j of[3,2,1,0])if(v[off+j][m]&&v[oth+j][m])return v[off+j][m]/v[oth+j][m];
+  const t=o=>sum(v[o+3])||sum(v[o+2])||sum(v[o+1])||sum(v[o]);return t(oth)?t(off)/t(oth):0}
 function base(){
-  const off=S.med==='V'?0:4,U=[],A=D.attr;
+  const off=S.med==='V'?0:4,U=[],A=D.attr,so=edSO(),st=S.start-1,en=(S.end||12)-1;
   D.S.forEach((r,i)=>{if(r.o!=S.o)return;
     for(const k in S.f){const sel=S.f[k];if(sel&&!sel.includes(A[k][i]))return}
-    const b={si:r.v[off].slice(),so:r.v[off+1].slice(),sm:r.v[off+2].slice(),es:r.v[off+3].slice()};
-    U.push({k:A.c[i]+'|'+A.cod[i]+'|'+A.x[i],c:A.c[i],i,b})});
+    const b={si:r.v[off].slice(),so:r.v[off+1].slice(),sm:r.v[off+2].slice(),es:r.v[off+3].slice()},k=A.c[i]+'|'+A.cod[i]+'|'+A.x[i],dso=zero(),q=so[k];
+    if(q)for(const m in q){if(+m<st||+m>en)continue;let v=q[m];if(off===4){const p=price(r.v,+m,0,4);v=p?v/p:0}dso[+m]=v}
+    U.push({k,c:A.c[i],i,b,dso})});
   return U;
 }
 const sitOf=(e,sm)=>sm>0?e/sm*30:null;
-function sim(k,b){
+function sim(k,b,dso){
   // parte da base e aplica só a diferença simulada: sem ajuste, fica igual à base
   const x0=ed()[k]||{},st=S.start-1,en=(S.end||12)-1,x={};for(const m in x0)if(+m>=st&&+m<=en)x[m]=x0[m];const si=b.si.slice(),es=b.es.slice();
-  let dp=0;
+  dso=dso||zero();const so=b.so.map((v,m)=>v+dso[m]),sm=b.sm.map((v,m)=>v+(dso[m]+(m>0?dso[m-1]:0)+(m>1?dso[m-2]:0))/3);
+  let dp=0,d0=0; // d0: desvio de estoque sem o efeito do sell out (para manter o SIT quando só o sell out muda)
   for(let m=st;m<12;m++){
-    let s,d;
-    if(S.mode==='sit'&&x[m]!=null&&b.sm[m]>0){const e=b.sm[m]/30*x[m];d=e-b.es[m];s=b.si[m]+d-dp}
-    else{s=S.mode==='si'&&x[m]!=null?x[m]:b.si[m];d=dp+s-b.si[m]}
+    let s,d;const ra=b.sm[m]>0&&sm[m]>0?sm[m]/b.sm[m]:1;
+    if(S.mode==='sit'&&x[m]!=null&&sm[m]>0){const e=sm[m]/30*x[m];d=e-b.es[m];s=b.si[m]+d-dp+dso[m];d0=e/ra-b.es[m]}
+    else if(S.mode==='sit'){const e=(b.es[m]+d0)*ra;d=e-b.es[m];s=b.si[m]+d-dp+dso[m];const f=Math.min(0,b.si[m]);if(s<f){s=f;d=dp+s-b.si[m]-dso[m]}} // sem SIT digitado: mantém o SIT e o sell in cobre a mudança de sell out (sem ficar negativo)
+    else{s=x[m]!=null?x[m]:b.si[m];d=dp+s-b.si[m]-dso[m]}
     si[m]=s;es[m]=b.es[m]+d;dp=d;
   }
-  return{si,es};
+  return{si,es,so,sm};
 }
 function compute(){
-  const U=base(),by=new Map(),T={b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero()}};
-  for(const u of U){u.s=sim(u.k,u.b);let r=by.get(u.c);if(!r){r={c:u.c,b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero()},units:[]};by.set(u.c,r)}
-    r.units.push(u);for(let m=0;m<12;m++){for(const k of['si','so','sm','es']){r.b[k][m]+=u.b[k][m];T.b[k][m]+=u.b[k][m]}r.s.si[m]+=u.s.si[m];r.s.es[m]+=u.s.es[m];T.s.si[m]+=u.s.si[m];T.s.es[m]+=u.s.es[m]}}
+  const U=base(),by=new Map(),Z=()=>({b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero(),so:zero(),sm:zero()}}),T=Z();
+  for(const u of U){u.s=sim(u.k,u.b,u.dso);let r=by.get(u.c);if(!r){r=Z();r.c=u.c;r.units=[];by.set(u.c,r)}
+    r.units.push(u);for(let m=0;m<12;m++)for(const o of[r,T]){for(const k of['si','so','sm','es'])o.b[k][m]+=u.b[k][m];for(const k of['si','es','so','sm'])o.s[k][m]+=u.s[k][m]}}
   const rows=[],hid=[];for(const r of by.values())(r.b.so.some(v=>v)?rows:hid).push(r);
   rows.sort((a,b)=>sum(b.b.so)-sum(a.b.so));
   return{rows,T,hid,U};
 }
 const hasEd=(r,m)=>r.units.some(u=>{const o=ed()[u.k];return o&&(m==null?Object.keys(o).length:o[m]!=null)});
+const hasSO=(r,m)=>r.units.some(u=>{const o=edSO()[u.k];return o&&(m==null?Object.keys(o).length:o[m]!=null)});
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const fmt=(v,big)=>{if(v==null||!isFinite(v))return'–';
   if(S.med==='V'){return big?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1})+' mi':(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})}
@@ -249,13 +311,13 @@ const dl=(a,b,unit)=>{const d=a-b;if(!isFinite(d)||Math.abs(d)<1e-9)return'<span
 
 let R;
 function render(){
-  R=compute();{const n=Object.values(ed()).reduce((a,o)=>a+Object.keys(o).length,0);$('#rs').textContent=n?`Limpar · voltar ao original (${n} ajuste${n>1?'s':''})`:'Limpar · voltar ao original';$('#rs').style.background=n?'#ffe9df':''}const{T,rows}=R,st=S.start-1;
-  const fySiB=sum(T.b.si),fySiS=sum(T.s.si),eB=T.b.es[11],eS=T.s.es[11],sitB=sitOf(eB,T.b.sm[11]),sitS=sitOf(eS,T.b.sm[11]);
+  R=compute();soStat();{const n=Object.values(ed()).reduce((a,o)=>a+Object.keys(o).length,0);$('#rs').textContent=n?`Limpar · voltar ao original (${n} ajuste${n>1?'s':''})`:'Limpar · voltar ao original';$('#rs').style.background=n?'#ffe9df':''}const{T,rows}=R,st=S.start-1;
+  const fySiB=sum(T.b.si),fySiS=sum(T.s.si),eB=T.b.es[11],eS=T.s.es[11],sitB=sitOf(eB,T.b.sm[11]),sitS=sitOf(eS,T.s.sm[11]);
   $('#cards').innerHTML=[
     ['Sell in simulado (ano)',fmt(fySiS,true),dl(fySiS,fySiB)+' vs base'],
     ['Estoque dez simulado',fmt(eS,true),dl(eS,eB)+' vs base'],
     [`SIT fim de dez simulado (${S.med==='V'?'invoice R$':'unidades'})`,fd(sitS)+' dias',dl(sitS??0,sitB??0,'d')+' vs base ('+fd(sitB)+')'],
-    ['Sell out (ano)',fmt(sum(T.b.so),true),'<span>'+rows.length+' clientes no filtro</span>']
+    ['Sell out simulado (ano)',fmt(sum(T.s.so),true),dl(sum(T.s.so),sum(T.b.so))+' vs base · '+rows.length+' clientes']
   ].map(([h,v,d])=>`<div class="card"><h3>${h}</h3><div class="v">${v}</div><div class="d">${d}</div></div>`).join('');
   {const L=Object.entries(S.f).filter(([k,v])=>v).map(([k,v])=>`${SL.find(s=>s[0]===k)[1]}: ${v.length<=3?v.join(', '):v.length+' itens'}`);$('#fat').innerHTML=`<b>${esc(D.dims.o[S.o])}</b> · `+(L.length?'Filtros ativos: '+L.map(x=>`<span style="background:#ffe9df;color:#12239e;padding:1px 6px;border-radius:2px">${esc(x)}</span>`).join(' '):'Sem filtros')}
   $('#cht').textContent=`Sell in e SIT por mês · ${D.dims.o[S.o]} · ${S.med==='V'?'R$':'unidades'}`;
@@ -264,8 +326,8 @@ function render(){
 function draw(){
   const svg=$('#ch'),W=svg.clientWidth||700,H=340,P={l:54,r:44,t:26,b:28},{T}=R;
   const iw=W-P.l-P.r,ih=H-P.t-P.b,bw=iw/12,cx=m=>P.l+bw*m+bw/2;
-  const sitB=T.b.es.map((e,m)=>sitOf(e,T.b.sm[m])),sitS=T.s.es.map((e,m)=>sitOf(e,T.b.sm[m]));
-  const mx=Math.max(1,...T.b.si,...T.s.si,...T.b.so)*1.05,mn=Math.min(0,...T.b.si,...T.s.si,...T.b.so),sm=Math.max(10,...[...sitB,...sitS].filter(v=>v!=null&&isFinite(v)))*1.25;
+  const sitB=T.b.es.map((e,m)=>sitOf(e,T.b.sm[m])),sitS=T.s.es.map((e,m)=>sitOf(e,T.s.sm[m]));
+  const mx=Math.max(1,...T.b.si,...T.s.si,...T.b.so,...T.s.so)*1.05,mn=Math.min(0,...T.b.si,...T.s.si,...T.s.so),sm=Math.max(10,...[...sitB,...sitS].filter(v=>v!=null&&isFinite(v)))*1.25;
   const y=v=>P.t+ih*(mx-v)/(mx-mn),ys=v=>P.t+ih*(1-v/sm);
   const curve=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
     d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d};
@@ -278,9 +340,9 @@ function draw(){
   if(S.start>1){const x=P.l+bw*(S.start-1);g+=`<rect x="${P.l}" y="${P.t}" width="${x-P.l}" height="${ih}" fill="var(--soft)" opacity=".7"/><text x="${P.l+4}" y="${P.t+12}" font-size="11" fill="var(--mut)">base</text>`}
   if((S.end||12)<12){const x=P.l+bw*S.end;g+=`<rect x="${x}" y="${P.t}" width="${W-P.r-x}" height="${ih}" fill="var(--soft)" opacity=".7"/><text x="${x+4}" y="${P.t+12}" font-size="11" fill="var(--mut)">fora da simulação</text>`}
   // nuvem de sell out
-  const so=T.b.so.map((v,m)=>[cx(m),y(v)]),c=curve(so);
+  const so=T.s.so.map((v,m)=>[cx(m),y(v)]),c=curve(so);
   g+=`<path d="${c} L${cx(11)},${y(0)} L${cx(0)},${y(0)} Z" fill="url(#gso)" filter="url(#shl)"/><path d="${c}" fill="none" stroke="var(--so)" stroke-width="2"/>`;
-  g+=T.b.so.map((v,m)=>`<rect x="${P.l+bw*m}" y="${P.t}" width="${bw}" height="${ih}" fill="transparent"><title>${MES[m]} · sell out ${fmt(v,true)} · sell in base ${fmt(T.b.si[m],true)} · sell in simulado ${fmt(T.s.si[m],true)} · SIT ${fd(sitS[m])} dias</title></rect>`).join('');
+  g+=T.s.so.map((v,m)=>`<rect x="${P.l+bw*m}" y="${P.t}" width="${bw}" height="${ih}" fill="transparent"><title>${MES[m]} · sell out ${fmt(v,true)} · sell in base ${fmt(T.b.si[m],true)} · sell in simulado ${fmt(T.s.si[m],true)} · SIT ${fd(sitS[m])} dias</title></rect>`).join('');
   // colunas 3D com sombra
   const bar3=(x,w,v,k,tt)=>{const y0=y(0),yt=Math.min(y(v),y0),yb=Math.max(y(v),y0),dx=Math.min(9,w*.32),dy=dx*.6;
     return`<g filter="url(#sh)"><title>${tt}</title><rect x="${x}" y="${yt}" width="${w}" height="${Math.max(.5,yb-yt)}" fill="url(#g${k})"/>`+
@@ -296,47 +358,49 @@ function draw(){
   g+=`<text x="8" y="${P.t+4}" font-size="11" fill="var(--mut)" transform="rotate(-90 8 ${P.t+4})" text-anchor="end">${S.med==='V'?'R$ mi':'unid.'}</text><text x="${W-4}" y="${P.t-10}" text-anchor="end" font-size="11" fill="var(--mut)">SIT (dias)</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
-const METS=[['sis','Sell in simulado'],['sib','Sell in base'],['dsi','Δ sell in'],['sits','SIT simulado'],['sitb','SIT base'],['ess','Estoque simulado'],['esb','Estoque base'],['so','Sell out']];
-const metDef=()=>S.mode==='sit'?'sits':'sis';
-function metVal(o,k,m){const b=o.b,s=o.s;switch(k){case'sis':return s.si[m];case'sib':return b.si[m];case'dsi':return s.si[m]-b.si[m];case'sits':return sitOf(s.es[m],b.sm[m]);case'sitb':return sitOf(b.es[m],b.sm[m]);case'ess':return s.es[m];case'esb':return b.es[m];case'so':return b.so[m]}}
-function metTot(o,k,ms){const L=ms.at(-1);if(k==='sits'||k==='sitb'||k==='ess'||k==='esb')return metVal(o,k,L);return sum(ms.map(m=>metVal(o,k,m)))}
+const METS=[['sis','Sell in simulado'],['sib','Sell in base'],['dsi','Δ sell in'],['sits','SIT simulado'],['sitb','SIT base'],['ess','Estoque simulado'],['esb','Estoque base'],['sos','Sell out simulado'],['so','Sell out base'],['dso','Δ sell out'],['sms','SO médio simulado']];
+const metDef=()=>S.mode==='sit'?'sits':S.mode==='so'?'sos':'sis';
+function metVal(o,k,m){const b=o.b,s=o.s;switch(k){case'sis':return s.si[m];case'sib':return b.si[m];case'dsi':return s.si[m]-b.si[m];case'pso':return R&&R.T.s.so[m]?s.so[m]/R.T.s.so[m]*100:null;case'sos':return s.so[m];case'dso':return s.so[m]-b.so[m];case'sms':return s.sm[m];case'sits':return sitOf(s.es[m],s.sm[m]);case'sitb':return sitOf(b.es[m],b.sm[m]);case'ess':return s.es[m];case'esb':return b.es[m];case'so':return b.so[m]}}
+function metTot(o,k,ms){const L=ms.at(-1);if(k==='pso'){const a=sum(ms.map(m=>o.s.so[m])),z=sum(ms.map(m=>R.T.s.so[m]));return z?a/z*100:null}if(k==='sits'||k==='sitb'||k==='ess'||k==='esb')return metVal(o,k,L);return sum(ms.map(m=>metVal(o,k,m)))}
 const isSitK=k=>k==='sits'||k==='sitb';
-function cellF(k,v){if(v==null||!isFinite(v))return'–';if(isSitK(k))return fd(v);if(k==='dsi')return Math.abs(v)<0.5?'–':(v>0?'+':'−')+fmt(Math.abs(v));return fmt(v)}
+function cellF(k,v){if(v==null||!isFinite(v))return'–';if(k==='pso')return v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';if(isSitK(k))return fd(v);if(k==='dsi'||k==='dso')return Math.abs(v)<0.5?'–':(v>0?'+':'−')+fmt(Math.abs(v));return fmt(v)}
+function pcCell(r){const st=S.start-1,en=(S.end||12)-1,a=sum(r.s.so.slice(st,en+1)),b=sum(r.b.so.slice(st,en+1));const v=b?(a/b-1)*100:0;
+  return`<input type="text" inputmode="decimal" data-pso="1" class="${hasSO(r)?'ed':''}" style="width:72px" value="${Math.abs(v)<0.05?'':v.toLocaleString('pt-BR',{maximumFractionDigits:1})}" placeholder="0" aria-label="% sell out de ${esc(r.c)}">`}
 function table(){
   const[p0,p1]=S.per.split('-').map(Number),pl=perLab(),ms=[];for(let m=p0;m<=p1;m++)ms.push(m);
-  const st=S.start-1,en=(S.end||12)-1,k=S.met&&METS.some(x=>x[0]===S.met)?S.met:metDef(),u=S.med==='V'?' (R$ mil)':' (unid.)',nf=v=>v==null||!isFinite(v)?'':Math.round(v).toLocaleString('pt-BR');
-  const edK=(S.mode==='sit'&&k==='sits')||(S.mode==='si'&&k==='sis');
-  fillPer();$('#met').innerHTML=METS.map(([v,l])=>`<option value="${v}">${l}${isSitK(v)?' (dias)':u}</option>`).join('');$('#met').value=k;
-  $('#clh').textContent=`Período: ${pl}, aberto por mês. Mostrando: ${METS.find(x=>x[0]===k)[1]}${isSitK(k)?' (posição final de cada mês)':''}. A coluna "Período" soma os meses (estoque e SIT: último mês). `+
-    (edK?`Os campos azuis dos meses simulados (${MES[st]} a ${MES[en]}) são editáveis: ${S.mode==='sit'?'o SIT digitado é distribuído pelos SKUs do cliente (prioridade acima de 45 dias)':'o sell in digitado é rateado pelos SKUs do cliente'}. Campo vazio desfaz.`:`Para editar, escolha "${S.mode==='sit'?'SIT simulado':'Sell in simulado'}".`)+' Clique no nome para abrir a matriz.'+
+  const st=S.start-1,en=(S.end||12)-1,k=S.mode==='so'?(S.soView==='pct'?'pso':'sos'):S.met&&METS.some(x=>x[0]===S.met)?S.met:metDef(),u=S.med==='V'?' (R$ mil)':' (unid.)',nf=v=>v==null||!isFinite(v)?'':Math.round(v).toLocaleString('pt-BR');
+  const edK=(S.mode==='sit'&&k==='sits')||(S.mode==='si'&&k==='sis')||S.mode==='so';
+  fillPer();if(S.mode==='so'){$('#met').innerHTML=`<option value="abs">Sell out${u} · alterar por valor</option><option value="pct">Sell out · alterar pela participação % no grupo</option>`;$('#met').value=S.soView==='pct'?'pct':'abs'}else{$('#met').innerHTML=METS.map(([v,l])=>`<option value="${v}">${l}${isSitK(v)?' (dias)':u}</option>`).join('');$('#met').value=k}
+  $('#clh').textContent=`Período: ${pl}, aberto por mês. Mostrando: ${k==='pso'?'participação % de cada cliente no sell out do grupo filtrado':METS.find(x=>x[0]===k)[1]}${isSitK(k)?' (posição final de cada mês)':''}. A coluna "Período" soma os meses (estoque e SIT: último mês). `+
+    (edK?`Os campos azuis dos meses simulados (${MES[st]} a ${MES[en]}) são editáveis: ${S.mode==='so'?(k==='pso'?'a participação digitada muda a fatia do cliente no mês sem mudar o total do grupo (os demais clientes se ajustam proporcionalmente), rateada pelos SKUs':'o sell out digitado é rateado pelos SKUs do cliente pelo sell out base e muda o total do grupo (e as participações)')+'; muda SO médio, estoque e SIT':S.mode==='sit'?'o SIT digitado é distribuído pelos SKUs do cliente (prioridade acima de 45 dias)':'o sell in digitado é rateado pelos SKUs do cliente'}. Campo vazio desfaz.`:`Para editar, escolha "${S.mode==='sit'?'SIT simulado':'Sell in simulado'}" ou "Sell out simulado".`)+' Clique no nome para abrir a matriz.'+
     (R.hid.length?` ${R.hid.length} cliente${R.hid.length>1?'s':''} sem sell out ${R.hid.length>1?'estão ocultos':'está oculto'} (${R.hid.map(r=>r.c).slice(0,4).join(', ')}${R.hid.length>4?'…':''}); o estoque deles continua no total.`:'');
   const q=cq.toLowerCase(),rs=R.rows.filter(r=>r.c.toLowerCase().includes(q));
-  const cell=(r,m)=>{const v=metVal(r,k,m);if(edK&&m>=st&&m<=en){const dv=k==='sis'&&S.med==='V'?v/1e3:v;return`<td><input type="text" inputmode="decimal" data-k="${k}" data-m="${m}" class="${hasEd(r,m)?'ed':''}" value="${nf(dv)}" aria-label="${esc(r.c)} ${MES[m]}"></td>`}
-    const cl=k==='dsi'?(v>0.5?'up':v<-0.5?'dn':''):'';return`<td class="${cl}">${cellF(k,v)}</td>`};
+  const cell=(r,m)=>{const v=metVal(r,k,m);if(edK&&m>=st&&m<=en){const dv=(k==='sis'||k==='sos')&&S.med==='V'?v/1e3:v;return`<td><input type="text" inputmode="decimal" data-k="${k}" data-m="${m}" class="${(k==='sos'||k==='pso'?hasSO(r,m):hasEd(r,m))?'ed':''}" value="${k==='pso'?(v==null?'':v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})):nf(dv)}" aria-label="${esc(r.c)} ${MES[m]}"></td>`}
+    const cl=k==='dsi'||k==='dso'?(v>0.5?'up':v<-0.5?'dn':''):'';return`<td class="${cl}">${cellF(k,v)}</td>`};
   $('#cl').innerHTML=`<thead><tr><th>Cliente</th><th>Canal</th>${ms.map(m=>`<th style="${m>=st&&m<=en?'':'color:var(--mut);font-weight:400'}">${MES[m]}</th>`).join('')}<th>Período</th></tr></thead><tbody>`+
-    rs.map(r=>`<tr data-c="${esc(r.c)}" class="${S.foc===r.c?'sel':''}"><td>${esc(r.c)}${hasEd(r)?' <span style="color:var(--or)" title="com ajustes">●</span>':''}</td><td>${esc((D.cli[r.c]||[''])[0])}</td>${ms.map(m=>cell(r,m)).join('')}<td><b>${cellF(k,metTot(r,k,ms))}</b></td></tr>`).join('')+'</tbody>'+(()=>{
-      const all=!q,src=all?[...R.rows,...R.hid]:rs,agg={b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero()}};
-      for(const r of src)for(let m=0;m<12;m++){for(const x of['si','so','sm','es'])agg.b[x][m]+=r.b[x][m];agg.s.si[m]+=r.s.si[m];agg.s.es[m]+=r.s.es[m]}
-      return`<tfoot><tr><td>Total ${all?'filtrado':'da busca'}</td><td></td>${ms.map(m=>{const v=metVal(agg,k,m);return`<td class="${k==='dsi'?(v>0.5?'up':v<-0.5?'dn':''):''}">${cellF(k,v)}</td>`}).join('')}<td>${cellF(k,metTot(agg,k,ms))}</td></tr></tfoot>`})();
+    rs.map(r=>`<tr data-c="${esc(r.c)}" class="${S.foc===r.c?'sel':''}"><td>${esc(r.c)}${hasEd(r)||hasSO(r)?' <span style="color:var(--or)" title="com ajustes">●</span>':''}</td><td>${esc((D.cli[r.c]||[''])[0])}</td>${ms.map(m=>cell(r,m)).join('')}<td><b>${cellF(k,metTot(r,k,ms))}</b></td></tr>`).join('')+'</tbody>'+(()=>{
+      const all=!q,src=all?[...R.rows,...R.hid]:rs,agg={b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero(),so:zero(),sm:zero()}};
+      for(const r of src)for(let m=0;m<12;m++){for(const x of['si','so','sm','es'])agg.b[x][m]+=r.b[x][m];for(const x of['si','es','so','sm'])agg.s[x][m]+=r.s[x][m]}
+      return`<tfoot><tr><td>Total ${all?'filtrado':'da busca'}</td><td></td>${ms.map(m=>{const v=metVal(agg,k,m);return`<td class="${k==='dsi'||k==='dso'?(v>0.5?'up':v<-0.5?'dn':''):''}">${cellF(k,v)}</td>`}).join('')}<td>${cellF(k,metTot(agg,k,ms))}</td>${true?'':`<td>${(()=>{const a=sum(agg.s.so.slice(st,en+1)),b=sum(agg.b.so.slice(st,en+1));return b?((a/b-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'–'})()}</td>`}</tr></tfoot>`})();
 }
 function gtable(){
   const g=S.grp||'m',[p0,p1]=S.per.split('-').map(Number),ms=[];for(let m=p0;m<=p1;m++)ms.push(m);
-  const k=S.met&&METS.some(x=>x[0]===S.met)?S.met:metDef(),by=new Map(),mk=()=>({b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero()}}),T=mk();
+  const k=S.mode==='so'?(S.soView==='pct'?'pso':'sos'):S.met&&METS.some(x=>x[0]===S.met)?S.met:metDef(),by=new Map(),mk=()=>({b:{si:zero(),so:zero(),sm:zero(),es:zero()},s:{si:zero(),es:zero(),so:zero(),sm:zero()}}),T=mk();
   for(const x of R.U){const key=D.attr[g][x.i];let a=by.get(key);if(!a){a=mk();a.k=key;by.set(key,a)}
-    for(const o of[a,T])for(let m=0;m<12;m++){for(const f of['si','so','sm','es'])o.b[f][m]+=x.b[f][m];o.s.si[m]+=x.s.si[m];o.s.es[m]+=x.s.es[m]}}
+    for(const o of[a,T])for(let m=0;m<12;m++){for(const f of['si','so','sm','es'])o.b[f][m]+=x.b[f][m];for(const f of['si','es','so','sm'])o.s[f][m]+=x.s[f][m]}}
   const L=[...by.values()].filter(a=>a.b.so.some(v=>v)||a.b.si.some(v=>v)||a.b.es.some(v=>v)).sort((a,b)=>sum(b.b.so)-sum(a.b.so));
-  const tds=o=>ms.map(m=>{const v=metVal(o,k,m);return`<td class="${k==='dsi'?(v>0.5?'up':v<-0.5?'dn':''):''}">${cellF(k,v)}</td>`}).join('')+`<td><b>${cellF(k,metTot(o,k,ms))}</b></td>`;
+  const tds=o=>ms.map(m=>{const v=metVal(o,k,m);return`<td class="${k==='dsi'||k==='dso'||k==='pso'?(v>0.5?'up':v<-0.5?'dn':''):''}">${cellF(k,v)}</td>`}).join('')+`<td><b>${cellF(k,metTot(o,k,ms))}</b></td>`;
   $('#gt').innerHTML=`<thead><tr><th>${{m:'Marca',bu:'BU',p:'SKU'}[g]}</th>${ms.map(m=>`<th>${MES[m]}</th>`).join('')}<th>Período</th></tr></thead><tbody>`+
     L.map(a=>`<tr><td>${esc(a.k)}</td>${tds(a)}</tr>`).join('')+`</tbody><tfoot><tr><td>Total filtrado</td>${tds(T)}</tr></tfoot>`;
-  $('#grp').value=g;$('#gth').textContent=`Mesmo período, indicador e filtros do resumo por cliente (${perLab()}, ${METS.find(x=>x[0]===k)[1]}), aberto por mês.`;
+  $('#grp').value=g;$('#gth').textContent=`Mesmo período, indicador e filtros do resumo por cliente (${perLab()}, ${k==='pso'?'participação % no sell out do grupo filtrado':METS.find(x=>x[0]===k)[1]}), aberto por mês.`;
 }
 function matrix(){
   const isT=S.foc==='__T'||!R.rows.find(r=>r.c===S.foc);if(isT)S.foc='__T';
   $('#foc').innerHTML=`<option value="__T">Total dos clientes filtrados</option>`+R.rows.map(r=>`<option value="${esc(r.c)}">${esc(r.c)}</option>`).join('');$('#foc').value=S.foc;
   let b,s,al;
-  const fr=isT?null:R.rows.find(r=>r.c===S.foc);if(isT){b=R.T.b;s=R.T.s}else{b=fr.b;s=fr.s}al=s.es.map((e,m)=>sitOf(e,b.sm[m]));
+  const fr=isT?null:R.rows.find(r=>r.c===S.foc);if(isT){b=R.T.b;s=R.T.s}else{b=fr.b;s=fr.s}al=s.es.map((e,m)=>sitOf(e,s.sm[m]));
   const st=S.start-1,hm=m=>isT?R.rows.some(r=>hasEd(r,m)):hasEd(fr,m),u=S.med==='V'?' (R$ mil)':' (unid.)',sU=S.med==='V'?', invoice R$':', unidades';
-  const sitB=b.es.map((e,m)=>sitOf(e,b.sm[m])),sitS=s.es.map((e,m)=>sitOf(e,b.sm[m]));
+  const sitB=b.es.map((e,m)=>sitOf(e,b.sm[m])),sitS=s.es.map((e,m)=>sitOf(e,s.sm[m]));
   const cells=(a,f,neg)=>a.map((v,m)=>`<td class="${neg&&neg[m]?'neg':''}">${f(v)}</td>`).join('');
   const inp=m=>{if(m<st||m>(S.end||12)-1)return'<td></td>';
     const nf=v=>v==null||!isFinite(v)?'':Math.round(v).toLocaleString('pt-BR');
@@ -345,9 +409,10 @@ function matrix(){
   const en=(S.end||12)-1,ps=a=>sum(a.slice(st,en+1)),fy=(a)=>`<td><b>${fmt(ps(a))}</b></td>`,lt=(a,f)=>`<td><b>${f(a[en])}</b></td>`;
   const neg=s.si.map((v,m)=>v<-0.5&&v<b.si[m]-0.5);
   $('#mx').innerHTML=`<thead><tr><th>${esc(isT?'Total filtrado':S.foc)}</th>${MES.map((m,i)=>`<th style="${i===st?'border-left:2px solid var(--or);':''}${i===(S.end||12)-1?'border-right:2px solid var(--or);':''}${i<st||i>(S.end||12)-1?'color:var(--mut);font-weight:400':''}">${m}</th>`).join('')}<th>Período<br><span style="font-weight:400;color:var(--mut)">${MES[st]} a ${MES[en]}</span></th></tr></thead><tbody>
-  <tr class="grp"><td>${S.mode==='sit'?'SIT alvo (dias'+sU+')':'Sell in alvo'+u}</td>${MES.map((_,m)=>inp(m)).join('')}<td></td></tr>
-  <tr><td class="k">Sell out${u}</td>${cells(b.so,fmt)}${fy(b.so)}</tr>
-  <tr><td class="k">SO médio${u}</td>${cells(b.sm,fmt)}${lt(b.sm,fmt)}</tr>
+  ${S.mode==='so'?'':`<tr class="grp"><td>${S.mode==='sit'?'SIT alvo (dias'+sU+')':'Sell in alvo'+u}</td>${MES.map((_,m)=>inp(m)).join('')}<td></td></tr>`}
+  <tr><td class="k">Sell out base${u}</td>${cells(b.so,fmt)}${fy(b.so)}</tr>
+  <tr class="grp"><td>Sell out ${S.mode==='so'?'simulado':'salvo (passo 1)'}${u}</td>${MES.map((_,m)=>{if(S.mode!=='so'||m<st||m>en)return`<td>${fmt(s.so[m])}</td>`;const v=S.med==='V'?s.so[m]/1e3:s.so[m];return`<td><input type="text" inputmode="decimal" data-so="1" data-m="${m}" class="${(isT?R.rows.some(r=>hasSO(r,m)):hasSO(fr,m))?'ed':''}" value="${Math.round(v).toLocaleString('pt-BR')}" aria-label="Sell out simulado ${MES[m]}" title="O sell out digitado é rateado pelos SKUs (e clientes) pelo sell out base"></td>`}).join('')}${fy(s.so)}</tr>
+  <tr><td class="k">SO médio simulado${u}</td>${cells(s.sm,fmt)}${lt(s.sm,fmt)}</tr>
   <tr><td class="k">Sell in base${u}</td>${cells(b.si,fmt)}${fy(b.si)}</tr>
   <tr class="grp"><td>Sell in simulado${u}</td>${cells(s.si,fmt,neg)}${fy(s.si)}</tr>
   <tr><td class="k">Δ sell in${u}</td>${s.si.map((v,m)=>{const d=v-b.si[m];return`<td class="${d>0.5?'up':d<-0.5?'dn':''}">${Math.abs(d)<0.5?'–':fmt(d)}</td>`}).join('')}<td><b>${fmt(ps(s.si)-ps(b.si))}</b></td></tr>
@@ -355,22 +420,22 @@ function matrix(){
   <tr class="grp"><td>Estoque simulado${u}</td>${cells(s.es,fmt,s.es.map(v=>v<-0.5))}${lt(s.es,fmt)}</tr>
   <tr><td class="k">SIT base (dias${sU})</td>${cells(sitB,fd)}${lt(sitB,fd)}</tr>
   <tr class="grp"><td>SIT simulado (dias${sU})</td>${cells(sitS,fd,sitS.map(v=>v!=null&&v<0))}${lt(sitS,fd)}</tr></tbody>`;
-  $('#mxt').textContent=S.mode==='sit'?'Matriz · simulação por SIT alvo':'Matriz · simulação por sell in alvo';
-  $('#mxh').textContent=S.mode==='sit'
-    ?'O cálculo é feito por cliente × SKU (marca e BU vêm do SKU). Para reduzir o SIT, o estoque sai primeiro de quem está acima de 45 dias, proporcional ao excesso, sem levá-los abaixo de 45; se não bastar, sai dos demais. Para aumentar, o estoque extra vai proporcional ao sell in base do mês. Sell in e estoque nunca ficam negativos: se o alvo não couber, fica o mais próximo possível e o aviso acima mostra onde parou. O SIT digitado vale para aquele mês; nos meses seguintes fica o sell in original e o estoque a mais ou a menos segue adiante.'
-    :(s.es.some(v=>v<-0.5)?'Atenção: estoque simulado negativo (em vermelho). O sell in a menos num mês continua reduzindo o estoque nos meses seguintes, porque o sell out segue igual; aumente o sell in de algum mês seguinte para repor. ':'')+(isT?'No total, o sell in digitado é rateado entre os clientes filtrados pelo sell in base do mês. ':'')+'Estoque = estoque anterior + sell in − sell out; SIT = estoque ÷ SO médio × 30. '+(S.med==='V'?'Digite em R$ mil (ex.: 1.250 = R$ 1,25 mi).':'Digite em unidades.');
+  $('#mxt').textContent=S.mode==='so'?'Matriz · 1. Sell out invoice':S.mode==='sit'?'Matriz · 2. Simulação por SIT alvo':'Matriz · 3. Simulação Sell In Invoice';
+  $('#mxh').textContent=S.mode==='so'?'Passo 1: a linha Sell out simulado é editável nos meses simulados (total ou cliente); o valor é rateado pelos SKUs pelo sell out base e recalcula SO médio (mês + 2 anteriores), estoque e SIT com o sell in original. Depois clique em Salvar sell out para usar nas simulações 2 e 3.':S.mode==='sit'
+    ?'O sell out usado é o salvo no passo 1 (ou o original). O cálculo é feito por cliente × SKU (marca e BU vêm do SKU). Para reduzir o SIT, o estoque sai primeiro de quem está acima de 45 dias, proporcional ao excesso, sem levá-los abaixo de 45; se não bastar, sai dos demais. Para aumentar, o estoque extra vai proporcional ao sell in base do mês. Sell in e estoque nunca ficam negativos: se o alvo não couber, fica o mais próximo possível e o aviso acima mostra onde parou. O SIT digitado vale para aquele mês; nos meses seguintes fica o sell in original e o estoque a mais ou a menos segue adiante.'
+    :(s.es.some(v=>v<-0.5)?'Atenção: estoque simulado negativo (em vermelho). O sell in a menos num mês continua reduzindo o estoque nos meses seguintes, porque o sell out segue igual; aumente o sell in de algum mês seguinte para repor. ':'')+(isT?'No total, o sell in digitado é rateado entre os clientes filtrados pelo sell in base do mês. ':'')+'O sell out usado é o salvo no passo 1 (ou o original). Estoque = estoque anterior + sell in − sell out; SIT = estoque ÷ SO médio × 30. '+(S.med==='V'?'Digite em R$ mil (ex.: 1.250 = R$ 1,25 mi).':'Digite em unidades.');
   if(S.mode==='sit')$('#mxh').insertAdjacentHTML('beforeend',' <button class="btn" id="gosi" style="min-height:30px;padding:2px 10px">Digitar o sell in manualmente</button>');
 }
 function allocate(units,m,X){ // SIT alvo de um grupo (total ou cliente) no mês m; devolve o SIT alcançado
   const st=S.start-1,en=(S.end||12)-1;if(m<st||m>en)return null;
-  let S0=0,cur=0;for(const u of units){S0+=u.b.sm[m];cur+=u.s.es[m]}
+  let S0=0,cur=0;for(const u of units){S0+=u.s.sm[m];cur+=u.s.es[m]}
   if(!(S0>0))return null;
   if(X==null){for(const u of units){const o=ed()[u.k];if(o)delete o[m]}return null}
-  const el=units.filter(u=>u.b.sm[m]>0).map(u=>{const b=u.b,s=u.s,x=ed()[u.k]||{},e=s.es[m];
+  const el=units.filter(u=>u.s.sm[m]>0).map(u=>{const b=u.b,s=u.s,x=ed()[u.k]||{},e=s.es[m];
     const prev=m>st?s.es[m-1]:(m>0?b.es[m-1]:b.es[0]-b.si[0]+b.so[0]);
-    let L=Math.max(prev-b.so[m]+Math.min(0,b.si[m]),Math.min(0,b.es[m])),Up=Infinity;
+    let L=Math.max(prev-s.so[m]+Math.min(0,b.si[m]),Math.min(0,b.es[m])),Up=Infinity;
     for(let k=m+1;k<12;k++){if(x[k]!=null&&k<=en){Up=Math.min(Up,e+(s.si[k]-Math.min(0,b.si[k])));break}L=Math.max(L,e-(s.es[k]-Math.min(0,b.es[k])))}
-    return{u,e,ne:e,L:Math.min(L,e),U:Math.max(Up,e),sm:b.sm[m],sit:e/b.sm[m]*30,w:Math.max(b.si[m],0)}});
+    return{u,e,ne:e,L:Math.min(L,e),U:Math.max(Up,e),sm:s.sm[m],sit:e/s.sm[m]*30,w:Math.max(b.si[m],0)}});
   let need=X/30*S0-cur;
   if(need<0){let rem=-need;
     const c1=el.map(o=>o.sit>45?Math.max(0,o.e-Math.max(o.L,45/30*o.sm)):0),C1=sum(c1);
@@ -382,6 +447,22 @@ function allocate(units,m,X){ // SIT alvo de um grupo (total ou cliente) no mês
   let got=cur;for(const o of el){if(Math.abs(o.ne-o.e)>1e-6){const ob=ed()[o.u.k]||(ed()[o.u.k]={});ob[m]=o.ne/o.sm*30;got+=o.ne-o.e}}
   return got/S0*30;
 }
+function setSO(units,m,X){ // sell out de um grupo no mês m (na medida da tela), rateado pelos SKUs pelo sell out base; guardado em R$ (invoice)
+  const so=edSO();if(X==null){for(const u of units){const o=so[u.k];if(o)delete o[m]}return}
+  const dT=X-sum(units.map(u=>u.s.so[m]));if(Math.abs(dT)<1e-9)return;
+  const up=dT>0,el=units.map(u=>{let cap=Infinity;
+    if(!up)cap=Math.max(0,u.s.so[m]-Math.min(0,u.b.so[m]));
+    else if(S.mode==='si'||S.mode==='so'){for(let k=m;k<12;k++)cap=Math.min(cap,u.s.es[k]-Math.min(0,u.b.es[k]));cap=Math.max(0,cap)}
+    return{u,cap,a:0,w:Math.max(u.b.so[m],0)}});
+  let rem=Math.abs(dT),act=el.filter(o=>o.cap>1e-9);
+  for(let it=0;it<40&&rem>1e-6&&act.length;it++){let w=act.map(o=>o.w),W=sum(w);if(!W){w=act.map(o=>Math.max(o.u.b.si[m],0));W=sum(w)}if(!W){w=act.map(()=>1);W=w.length}
+    let used=0;act.forEach((o,j)=>{const a=Math.min(rem*w[j]/W,o.cap-o.a);o.a+=a;used+=a});rem-=used;act=act.filter(o=>o.cap-o.a>1e-6);if(used<1e-9)break}
+  for(const o of el){if(!o.a)continue;let a=up?o.a:-o.a;if(S.med==='U')a*=price(D.S[o.u.i].v,m,0,4);const q=so[o.u.k]||(so[o.u.k]={});q[m]=(q[m]||0)+a;if(Math.abs(q[m])<1e-6)delete q[m]}
+  if(rem>Math.max(1,Math.abs(dT)*1e-6))setSO.short=(setSO.short||[]).concat([m]);
+}
+function pctSO(units,X){for(let m=S.start-1;m<=(S.end||12)-1;m++){R=compute();setSO(R.U,m,sum(R.U.map(u=>u.b.so[m]))*(1+X/100))}}
+function attemptMax(apply,X,show,cur){ // como attempt, mas procura o maior valor possível (ex.: sell out)
+  return attempt(y=>apply(y==null?null:-y),X==null?null:-X,(y,up)=>show(-y,up?'floor':false),true,cur==null?null:-cur)}
 function spreadSI(units,m,X){ // sell in de um grupo no mês m, rateado pelos SKUs pelo sell in base
   if(X==null){for(const u of units){const o=ed()[u.k];if(o)delete o[m]}return}
   let w=units.map(u=>Math.max(u.b.si[m],0)),W=sum(w);if(!W){w=units.map(u=>Math.max(u.b.so[m],0));W=sum(w)}if(!W){w=units.map(()=>1);W=w.length}
@@ -392,34 +473,46 @@ $('#fo').onchange=e=>{S.o=+e.target.value;S.on=D.dims.o[S.o];go()};
 $('#fst').onchange=e=>{S.start=+e.target.value;if((S.end||12)<S.start)S.end=S.start;S.per=winV();sync();go()};
 $('#fen').onchange=e=>{S.end=+e.target.value;if(S.end<S.start)S.start=S.end;S.per=winV();sync();go()};
 $('#med').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.med=b.dataset.m;sync();go()};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.mode;S.met=metDef();sync();go()};
+const helpT=on=>{$('#help').hidden=!on;$('#helpb').setAttribute('aria-expanded',on);$('#helpb').style.borderBottomColor=on?'var(--or)':'transparent';$('#helpb').style.opacity=on?1:'';if(on)$('#help').scrollIntoView({block:'start'})};
+$('#helpx').onclick=()=>helpT(false);
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='helpb')return helpT($('#help').hidden);S.mode=b.dataset.mode;S.met=metDef();if(S.mode==='so'&&D&&!soCount('SO')&&soCount('SOS'))E[soK('SO')]=JSON.parse(JSON.stringify(stG('SOS')));sync();go()};
 // ---------- validação: sell in e estoque não podem ficar negativos
 const warn=t=>{$('#warn').textContent=t||''};
-function check(){R=compute();const st=S.start-1;
+function soStat(){if(!D)return;const n=soCount('SOS'),dirty=soDirty(),b=$('#sostat');
+  const pc=(()=>{if(!n)return'';const f=S.f;S.f={};const md=S.mode;S.mode='sit';const R2=compute();S.mode=md;S.f=f;const a=sum(R2.T.s.so),z=sum(R2.T.b.so);return z?` (${((a/z-1)*100).toLocaleString('pt-BR',{maximumFractionDigits:1,signDisplay:'always'})}% no ano, total do outlook)`:''})();
+  if(S.mode==='so')b.innerHTML=`<b>Passo 1 · Sell out invoice.</b> Altere o sell out (total, cliente, mês ou %) e clique em <b>Salvar sell out</b> para usá-lo nas simulações 2 e 3. `+(dirty?'<span style="color:var(--neg);font-weight:600">Há alterações não salvas.</span>':n?'Sell out salvo'+esc(pc)+'.':'Usando o sell out original.');
+  else b.innerHTML=n?`<b>Sell out usado:</b> ajustado no passo 1${esc(pc)}.`+(dirty?' <span style="color:var(--neg)">O passo 1 tem alterações não salvas, que ainda não entram aqui.</span>':''):'<b>Sell out usado:</b> original da base. Para alterar, vá ao passo 1.'+(dirty?' <span style="color:var(--neg)">O passo 1 tem alterações não salvas, que ainda não entram aqui.</span>':'')}
+function check(){if(setSO.short&&setSO.short.length){const m=setSO.short[0];setSO.short=[];return{ok:false,c:'pelo menos um cliente × SKU (o estoque disponível não cobre o aumento)',m,t:'o estoque'}}R=compute();const st=S.start-1;
   for(const u of R.U)for(let m=st;m<12;m++){
     if(u.s.si[m]<-0.5&&u.s.si[m]<u.b.si[m]-0.5)return{ok:false,c:u.c+' ('+D.attr.p[u.i]+')',m,t:'o sell in'};
-    if(u.s.es[m]<-0.5&&u.s.es[m]<u.b.es[m]-0.5)return{ok:false,c:u.c+' ('+D.attr.p[u.i]+')',m,t:'o estoque'}}
+    if(u.s.es[m]<-0.5&&u.s.es[m]<u.b.es[m]-0.5)return{ok:false,c:u.c+' ('+D.attr.p[u.i]+')',m,t:'o estoque'};
+    if(u.s.so[m]<-0.5&&u.s.so[m]<u.b.so[m]-0.5)return{ok:false,c:u.c+' ('+D.attr.p[u.i]+')',m,t:'o sell out'}}
   return{ok:true}}
 function runSIT(fn){ // aplica o SIT pelo mais próximo possível e avisa o que não coube
   const res=fn()||[];save();render();
   const falt=res.filter(([m,x,g])=>x!=null&&g!=null&&Math.abs(g-x)>=0.5);
   warn(falt.length?'Alvo não alcançado sem deixar sell in ou estoque negativos; ficou no mais próximo possível: '+falt.map(([m,x,g])=>`${MES[m]} ${Math.round(x)} → ${Math.round(g)} dias`).join(' · ')+'.':'')}
-function attempt(apply,X,show){
-  const snap=JSON.stringify(E),trial=x=>{E=JSON.parse(snap);R=compute();apply(x);return check()};
+function attempt(apply,X,show,isMax,cur){
+  const snap=JSON.stringify(E),trial=x=>{E=JSON.parse(snap);R=compute();setSO.short=[];apply(x);return check()};
   const r=trial(X);if(r.ok){warn('');save();render();return true}
   let mn=null;
-  if(X!=null){let lo=X,hi=X,ok=false;for(let i=0;i<60&&!ok;i++){hi=hi<=0?Math.max(1,Math.abs(hi)):hi*1.4+1;ok=trial(hi).ok}
+  if(X!=null&&cur!=null&&trial(cur).ok){let bad=X,good=cur;for(let i=0;i<45;i++){const mid=(bad+good)/2;if(trial(mid).ok)good=mid;else bad=mid}mn=good}
+  else if(X!=null){let lo=X,hi=X,ok=false;for(let i=0;i<60&&!ok;i++){hi=hi<=0?Math.max(1,Math.abs(hi)):hi*1.4+1;ok=trial(hi).ok}
     if(ok){for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(trial(mid).ok)hi=mid;else lo=mid}mn=hi}}
   E=JSON.parse(snap);R=compute();render();
-  warn(`Valor recusado: com ${show(X)}, ${r.t} de ${r.c} em ${MESL[r.m]} ficaria negativo.`+(mn!=null?` O mínimo possível é ${show(mn,true)}.`:''));
+  warn(`Valor recusado: com ${show(X)}, ${r.t} ${r.c.startsWith('pelo menos')?'de '+r.c.replace(' (o estoque disponível não cobre o aumento)','')+' em '+MESL[r.m]+' ficaria negativo (o estoque disponível não cobre o aumento)':'de '+r.c+' em '+MESL[r.m]+' ficaria negativo'}.`+(mn!=null?` O ${isMax?'máximo':'mínimo'} possível é ${show(mn,true)}.`:''));
   return false}
 const showSIT=(x,up)=>`${up?Math.ceil(x-1e-9):Math.round(x)} dias`;
-const showSI=(x,up)=>S.med==='V'?`R$ ${(up?Math.ceil(x/1e3-1e-9):Math.round(x/1e3)).toLocaleString('pt-BR')} mil`:`${(up?Math.ceil(x-1e-9):Math.round(x)).toLocaleString('pt-BR')} unidades`;
+const rnd=(x,up)=>up==='floor'?Math.floor(x+1e-9):up?Math.ceil(x-1e-9):Math.round(x);
+const showSI=(x,up)=>S.med==='V'?`R$ ${rnd(x/1e3,up).toLocaleString('pt-BR')} mil`:`${rnd(x,up).toLocaleString('pt-BR')} unidades`;
 $('#qa').onclick=()=>{const v=parseFloat($('#qv').value);if(!isFinite(v))return;
   if(S.mode==='sit')return runSIT(()=>{const out=[];for(let m=S.start-1;m<=(S.end||12)-1;m++){R=compute();out.push([m,v,allocate(R.U,m,v)])}return out});
   attempt(X=>{for(let m=S.start-1;m<=(S.end||12)-1;m++)for(const u of R.U){const o=ed()[u.k]||(ed()[u.k]={});o[m]=u.b.si[m]*(1+X/100)}},v,
     (x,up)=>`${(up?Math.ceil(x*10-1e-9)/10:x).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`)};
 let undo=null,ut;const RS='Limpar · voltar ao original';
+$('#qsoa').onclick=()=>{const v=parseFloat($('#qso').value);if(!isFinite(v)||!D)return;attemptMax(X=>pctSO(R.U,X),v,(x,up)=>`${(up?Math.floor(x*10+1e-9)/10:x).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`,0)};
+$('#sosave').onclick=()=>{E[soK('SOS')]=JSON.parse(JSON.stringify(stG('SO')));save();render();warn('');$('#sostat').insertAdjacentHTML('beforeend',' <span style="color:var(--pos);font-weight:600">Salvo ✓ As simulações 2 e 3 já usam este sell out.</span>')};
+$('#soorig').onclick=()=>{E[soK('SO')]={};E[soK('SOS')]={};save();render();warn('')};
 $('#rs').onclick=()=>{clearTimeout(ut);
   if(undo){E=undo.E;Object.assign(S,undo.S);undo=null;$('#rs').textContent=RS;sync();go();return}
   undo={E:JSON.parse(JSON.stringify(E)),S:{start:S.start,end:S.end}};E={};S.start=1;S.end=12;$('#qv').value='';sync();go();
@@ -429,13 +522,21 @@ $('#dl').onclick=()=>baixar('simulador_cliente.csv',csv(),t=>{$('#dl').textConte
 $('#foc').onchange=e=>{S.foc=e.target.value;matrix();table()};
 $('#cq').oninput=e=>{cq=e.target.value;table()};
 $('#fclr').onclick=()=>{S.f={s:['Ativa']};sync();go()};
-$('#cl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-m]'))e.target.blur()});
+$('#cl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-m],input[data-pso]'))e.target.blur()});
+$('#cl').addEventListener('change',e=>{const i=e.target.closest('input[data-pso]');if(!i)return;e.stopImmediatePropagation();const c=i.closest('tr').dataset.c;
+  let v=num(i.value);if(Number.isNaN(v)){i.style.borderColor='var(--neg)';return}if(v==null)v=0;
+  const U=()=>R.rows.find(x=>x.c===c).units,st=S.start-1,en=(S.end||12)-1;
+  attemptMax(X=>{for(let m=st;m<=en;m++){R=compute();const u=U();setSO(u,m,sum(u.map(x=>x.b.so[m]))*(1+X/100))}},v,(x,up)=>`${(up?Math.floor(x*10+1e-9)/10:x).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`,0)},true);
 $('#cl').onchange=e=>{const i=e.target.closest('input[data-m]');if(!i)return;const c=i.closest('tr').dataset.c,m=+i.dataset.m;
   let v=num(i.value);if(Number.isNaN(v)){i.style.borderColor='var(--neg)';i.title='Número inválido';return}
   const U=()=>R.rows.find(x=>x.c===c).units;
+  if(i.dataset.k==='pso'){const r0=R.rows.find(x=>x.c===c),T0=R.T.s.so[m],cur=T0?r0.s.so[m]/T0*100:0;if(v==null)return;if(v<0||v>100){i.style.borderColor='var(--neg)';return}
+    return attemptMax(X=>{const T=sum(R.U.map(x=>x.s.so[m])),u=U(),ks=new Set(u.map(x=>x.k)),oth=R.U.filter(x=>!ks.has(x.k));
+      setSO(u,m,T*X/100);setSO(oth,m,T*(1-X/100))},v,(x,up)=>`${(up?Math.floor(x*10+1e-9)/10:x).toLocaleString('pt-BR',{maximumFractionDigits:1})}%`,cur)}
+  if(i.dataset.k==='sos'){if(v!=null&&S.med==='V')v*=1e3;return attemptMax(X=>setSO(U(),m,X),v,showSI,sum(U().map(u=>u.s.so[m])))}
   if(S.mode==='sit')return runSIT(()=>[[m,v,allocate(U(),m,v)]]);
   if(v!=null&&S.med==='V')v*=1e3;attempt(X=>spreadSI(U(),m,X),v,showSI)};
-$('#met').onchange=e=>{S.met=e.target.value;save();table();gtable()};
+$('#met').onchange=e=>{if(S.mode==='so')S.soView=e.target.value;else S.met=e.target.value;save();table();gtable()};
 const winV=()=>`${S.start-1}-${(S.end||12)-1}`,winL=()=>`Simulação (${MES[S.start-1]} a ${MES[(S.end||12)-1]})`;
 function perLab(){const[a,b]=S.per.split('-').map(Number);return a===b?MESL[a][0].toUpperCase()+MESL[a].slice(1):`${MES[a]} a ${MES[b]}`}
 function fillPer(){const[a,b]=S.per.split('-').map(Number);if(!$('#pde').options.length)$('#pde').innerHTML=$('#pate').innerHTML=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');$('#pde').value=a;$('#pate').value=b}
@@ -450,6 +551,7 @@ $('#mxh').addEventListener('click',e=>{if(e.target.id!=='gosi')return;S.mode='si
 $('#mx').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-m]'))e.target.blur()});
 $('#mx').onchange=e=>{const i=e.target.closest('input[data-m]');if(!i)return;const m=+i.dataset.m;let v=num(i.value);
   if(Number.isNaN(v)){i.style.borderColor='var(--neg)';i.title='Número inválido';return}
+  if(i.dataset.so){if(v!=null&&S.med==='V')v*=1e3;const U=()=>S.foc==='__T'?R.U:R.rows.find(x=>x.c===S.foc).units;return attemptMax(X=>setSO(U(),m,X),v,showSI,sum(U().map(u=>u.s.so[m])))}
   if(v!=null&&S.mode==='si'&&S.med==='V')v*=1e3;
   const U=()=>S.foc==='__T'?R.U:R.rows.find(x=>x.c===S.foc).units;
   if(S.mode==='sit')return runSIT(()=>[[m,v,allocate(U(),m,v)]]);
@@ -471,9 +573,9 @@ function fullSim(){ // cenário inteiro (sem filtros), nas duas medidas
   const f=S.f;S.f={};const R2=compute();S.f=f;const off=S.med==='V'?0:4,oth=4-off,out=[];
   for(const u of R2.U){const v=D.S[u.i].v,res=v.map(a=>a.slice());
     const tot=(o)=>sum(v[o+3])||sum(v[o+2])||sum(v[o]);const pY=tot(oth)?tot(off)/tot(oth):0;
-    for(let m=0;m<12;m++){const dS=u.s.si[m]-v[off][m],dE=u.s.es[m]-v[off+3][m];res[off][m]=u.s.si[m];res[off+3][m]=u.s.es[m];
+    for(let m=0;m<12;m++){const dS=u.s.si[m]-v[off][m],dE=u.s.es[m]-v[off+3][m],dO=u.s.so[m]-v[off+1][m],dM=u.s.sm[m]-v[off+2][m];res[off][m]=u.s.si[m];res[off+1][m]=u.s.so[m];res[off+2][m]=u.s.sm[m];res[off+3][m]=u.s.es[m];
       let p=0;for(const j of[3,2,0])if(v[off+j][m]&&v[oth+j][m]){p=v[off+j][m]/v[oth+j][m];break}if(!p)p=pY;
-      if(p){res[oth][m]=v[oth][m]+dS/p;res[oth+3][m]=v[oth+3][m]+dE/p}}
+      if(p){res[oth][m]=v[oth][m]+dS/p;res[oth+1][m]=v[oth+1][m]+dO/p;res[oth+2][m]=v[oth+2][m]+dM/p;res[oth+3][m]=v[oth+3][m]+dE/p}}
     out.push({c:u.c,cod:D.attr.cod[u.i],x:D.attr.x[u.i],v:res.map(a=>a.map(Math.round))})}
   return out}
 const smsg=(t,c)=>{const p=$('#smsg');p.textContent=t;p.style.color=c==='erro'?'var(--neg)':c==='ok'?'var(--pos)':'var(--mut)'};
@@ -482,7 +584,7 @@ $('#ssave').onclick=async()=>{const nome=$('#sname').value.trim();if(!D)return;i
   $('#ssave').disabled=true;try{const rows=fullSim(),sk=c=>D.sku[c]||['','(sem cadastro)','(sem cadastro)','(sem cadastro)'];
     const series=rows.map(r=>{const k=sk(r.cod);return[r.c,r.cod,k[0],k[1],k[2],r.x,k[3],...r.v]});
     const ano=D.ano[S.o],de=D.dims.o[S.o];addCen(nome,ano,series);smsg('Salvando…');let onde='';
-    try{onde=await salvar(nome,ano,series,'simulação de '+de)}catch(e){onde='não foi salvo ('+(e&&e.message?e.message:e)+'); vale só até fechar a página'}
+    try{onde=await salvar(nome,ano,series,'simulação de '+de)}catch(e){onde='ainda não está gravado: clique em "Salvar no arquivo do simulador"'}
     S.o=D.dims.o.indexOf(nome);S.on=nome;save();refresh();smsg(`Cenário "${nome}" salvo a partir de ${de} (${onde}). Ele aparece no campo Cenário e pode ser simulado de novo.`,'ok');$('#sname').value=''}
   catch(e){smsg('Não foi possível salvar: '+(e&&e.message?e.message:e),'erro')}finally{$('#ssave').disabled=false}};
 const C22=['Nome Cliente','BU Old','BU','Familia','Segmento','Codigo Consolidado','Descrição','Curva','Exceção','Ano','Mes','SellIn (UN)','Volume cz embarque','SellOut (UN)','SellOut Médio (UN)','estoque (UN)','dias (UN)','SellIn (VL)','SellOut (VL)','SellOut Médio (VL)','estoque (VL)','dias (VL)'];
@@ -494,6 +596,40 @@ function csv22(){const q=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replac
   return L.join('\n')}
 $('#sexp').onclick=()=>{if(!D)return;const nome=(D.dims.o[S.o]+(Object.keys(ed()).length?' simulado':'')).replace(/[^\w\- ]+/g,'_').replace(/\s+/g,'_')+'_22colunas.csv';
   smsg('Gerando o arquivo…');baixar(nome,csv22(),t=>smsg(t+' · '+nome,'ok'))};
+
+// ---------- arquivo único (como o Hi-Lo): baixar o simulador com a base e os cenários embutidos
+function montarHtml(){
+  const tag='<script id="dados" type="application/json">',i=TPL.indexOf(tag),f=i<0?-1:TPL.indexOf('</'+'script>',i);
+  if(i<0||f<0)return null;
+  const base=JSON.parse(D.rawTxt);base.cenarios=D.cenSeries;base.abrir=D.dims.o[S.o];base.salvoEm=new Date().toISOString();
+  return {html:TPL.slice(0,i+tag.length)+JSON.stringify(base).replace(/</g,'\\u003c')+TPL.slice(f),em:base.salvoEm};
+}
+const ARQ=(()=>{try{const n=decodeURIComponent(location.pathname.split('/').pop()||'');return /\.html?$/i.test(n)&&n!=='index.html'?n:'Simulador_Cliente_Teste.html'}catch(e){return 'Simulador_Cliente_Teste.html'}})();
+const EMBUTIDO=!/^(https?|file):$/.test(location.protocol)||(()=>{try{return window.top!==window}catch(e){return true}})();
+const PODE_GRAVAR=typeof window.showSaveFilePicker==='function'&&!EMBUTIDO;
+const hdb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('simcli-arquivo',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+const lerH=async()=>{try{const db=await hdb();return await new Promise(ok=>{const q=db.transaction('h').objectStore('h').get(location.pathname);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}};
+const guardarH=async hd=>{try{const db=await hdb();db.transaction('h','readwrite').objectStore('h').put(hd,location.pathname)}catch(e){}};
+async function gravarHtml(msg){
+  const m=montarHtml();if(!m)return msg('Não consegui montar o arquivo. Recarregue a página e tente de novo.','erro');
+  try{let hd=await lerH();
+    if(hd&&(await hd.requestPermission({mode:'readwrite'}))!=='granted')hd=null;
+    if(!hd){msg(`Na janela que abrir, vá até a pasta da rede/OneDrive, escolha o arquivo ${ARQ} e confirme "Substituir". Nas próximas vezes o simulador lembra o arquivo.`);
+      hd=await window.showSaveFilePicker({suggestedName:ARQ,types:[{description:'Simulador HTML',accept:{'text/html':['.html']}}]});guardarH(hd)}
+    const ws=await hd.createWritable();await ws.write(new Blob([m.html],{type:'text/html'}));await ws.close();
+    D.salvoEm=m.em;save();try{localStorage.removeItem(LSK)}catch(e){}
+    msg(`Salvo em ${hd.name} (${Object.keys(D.cenSeries).length} cenário(s), abrindo em "${D.dims.o[S.o]}"). Quem abrir esse arquivo ou link (F5) já vê o cenário.`,'ok');
+  }catch(e){if(e&&e.name==='AbortError')return msg('Gravação cancelada. Os cenários continuam salvos só neste navegador.');
+    msg('Não consegui gravar no arquivo ('+(e&&e.message||e)+'). Verifique a permissão de edição na pasta ou use "Baixar simulador atualizado".','erro')}
+}
+for(const id of['hsv1','hsv2']){const b=$('#'+id);b.hidden=!PODE_GRAVAR;b.onclick=()=>{if(!D)return;gravarHtml((t,c)=>(id==='hsv1'?imsg:smsg)(t,c||''))}}
+async function baixarHtml(msg){
+  const m=montarHtml();if(!m)return msg('Não consegui montar o arquivo. Recarregue a página e tente de novo.');
+  const html=m.html,nome=ARQ,d=await getDL();
+  if(d){try{await d.save({filename:nome,data:html});msg('Arquivo enviado para download ✓')}catch(e){msg('Download cancelado ou bloqueado')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=nome;document.body.append(a);a.click();a.remove();
+    msg(`Baixado: ${nome} (${(html.length/1048576).toFixed(1)} MB, com ${Object.keys(D.cenSeries).length} cenário(s) salvo(s)). Substitua o arquivo na pasta da rede para todos verem.`)}catch(e){msg('Não foi possível baixar aqui')}}
+for(const id of['hbx1','hbx2'])$('#'+id).onclick=()=>{if(!D)return;baixarHtml(t=>{(id==='hbx1'?imsg:smsg)(t,'ok')})};
 // ---------- importação de base (22 colunas) e cenários salvos
 const nrm=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
 const cod6=v=>{let s=String(v==null?'':v).trim();if(/^\d+(\.0+)?$/.test(s))s=s.replace(/\.0+$/,'').padStart(6,'0');return s};
@@ -553,28 +689,29 @@ const idx=(arr,v)=>{let i=arr.indexOf(v);if(i<0){arr.push(v);i=arr.length-1}retu
 function addCen(nome,ano,series){
   if(D.dims.o.includes(nome)&&!D.imp.has(nome))throw new Error('esse nome já é de um outlook da base');
   if(D.imp.has(nome))remCen(nome,true);
-  const o=idx(D.dims.o,nome);D.ano[o]=ano;D.imp.add(nome);
+  const o=idx(D.dims.o,nome);D.ano[o]=ano;D.imp.add(nome);D.cenSeries[nome]={ano,series};
   for(const s of series){let c,cod,dsc,m,t,x,st,v;
     if(Array.isArray(s[5])){[c,m,t,x,st,...v]=s;cod='AGR-'+m;dsc='(agregado '+m+')'}else[c,cod,dsc,m,t,x,st,...v]=s;
     if(!D.cli[c])D.cli[c]=['(sem cadastro)','(sem cadastro)'];if(!D.sku[cod])D.sku[cod]=[dsc,m,t,st];
     D.s.push([o,idx(D.dims.c,c),idx(D.dims.p,cod),idx(D.dims.x,x),...v])}
 }
-function remCen(nome,keepO){const o=D.dims.o.indexOf(nome);if(o<0)return;D.s=D.s.filter(r=>r[0]!==o);D.imp.delete(nome);
+function remCen(nome,keepO){const o=D.dims.o.indexOf(nome);if(o<0)return;if(!keepO)delete D.cenSeries[nome];D.s=D.s.filter(r=>r[0]!==o);D.imp.delete(nome);
   if(!keepO){D.s.forEach(r=>{if(r[0]>o)r[0]--});D.dims.o.splice(o,1);D.ano.splice(o,1);if(S.o===o)S.o=Math.max(0,D.dims.o.indexOf(OPAD));else if(S.o>o)S.o--}}
 function refresh(){attrs();fillO();buildSlicers();sync();render();listCen()}
 const cid=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60)||'cenario';
 let DB=null,lsMode=false;
-const LSK='simcli.cenarios';
+const LSK='simcli.cenarios-teste';
 const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LSK)||'{}')}catch(e){return{}}};
 async function getDB(){if(DB)return DB;try{if(window.claude&&claude.use)DB=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),15000))])}catch(e){DB=null}return DB}
 const imsg=(t,c)=>{const p=$('#imsg');p.textContent=t;p.style.color=c==='erro'?'var(--neg)':c==='ok'?'var(--pos)':'var(--mut)'};
 function listCen(){const nomes=[...D.imp].sort();$('#ilist').innerHTML=nomes.length?'<span class="l" style="font-size:12px;color:var(--mut)">Cenários salvos:</span>'+nomes.map(n=>`<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;border:1px solid var(--ln);border-radius:2px;padding:4px 6px;font-size:13px"><span>${esc(n)}</span><button class="btn" data-rem="${esc(n)}" style="min-height:30px;padding:2px 8px">Remover</button></div>`).join(''):''}
 async function loadSaved(){
+  for(const n of Object.keys(D.emb).sort()){try{addCen(n,D.emb[n].ano,D.emb[n].series)}catch(e){}}
   const db=await getDB();let got={};
   if(db){try{const snap=await db.collection('cenarios').get();for(const d of snap.docs){const x=d.data();if(!x||!x.nome||typeof x.json!=='string')continue;(got[x.nome]=got[x.nome]||{ano:x.ano,partes:[]}).partes[x.parte]=x.json}}catch(e){}}
   else{lsMode=true;const ls=lsGet();for(const n in ls)got[n]={ano:ls[n].ano,partes:[ls[n].json]}}
   let ok=0;for(const n of Object.keys(got).sort()){try{const series=JSON.parse(got[n].partes.join(''));addCen(n,got[n].ano,series);ok++}catch(e){}}
-  if(ok){const want=S.on;if(want&&D.dims.o.includes(want))S.o=D.dims.o.indexOf(want);refresh()}else listCen();
+  if(ok||Object.keys(D.emb).length){const want=S.on;if(want&&D.dims.o.includes(want))S.o=D.dims.o.indexOf(want);refresh()}else listCen();
 }
 async function salvar(nome,ano,series,arquivo){
   const txt=JSON.stringify(series),db=await getDB();
@@ -582,7 +719,7 @@ async function salvar(nome,ano,series,arquivo){
     const P=150000,n=Math.ceil(txt.length/P),id=cid(nome),em=new Date().toISOString();
     for(let i=0;i<n;i++)await db.doc(`cenarios/${id}__${i}`).set({nome,ano,parte:i,total:n,json:txt.slice(i*P,(i+1)*P),arquivo,em});
     return 'salvo para todos que abrem o simulador'}
-  const ls=lsGet();ls[nome]={ano,json:txt};localStorage.setItem(LSK,JSON.stringify(ls));return 'salvo neste navegador'
+  const ls=lsGet();ls[nome]={ano,json:txt};localStorage.setItem(LSK,JSON.stringify(ls));return 'salvo neste navegador; para todos verem, clique em "Salvar no arquivo do simulador"'
 }
 async function apagar(nome){const db=await getDB();
   if(db){const old=await db.collection('cenarios').get();for(const d of old.docs){const x=d.data();if(x&&x.nome===nome)await db.doc('cenarios/'+d.id).delete()}}
@@ -594,7 +731,7 @@ $('#ibtn').onclick=async()=>{const f=$('#ifile').files[0],nome=$('#iname').value
   try{imsg('Lendo '+f.name+'…');const buf=await f.arrayBuffer(),L=ext==='xlsx'?await lerXlsx(buf):lerCsv(new TextDecoder().decode(buf));
     imsg(`Calculando ${(L.length-1).toLocaleString('pt-BR')} linhas…`);const r=transformar(L);
     addCen(nome,r.ano,r.series);imsg('Salvando o cenário…');let onde='';
-    try{onde=await salvar(nome,r.ano,r.series,f.name)}catch(e){onde='não foi salvo ('+(e&&e.message?e.message:e)+'); vale só até fechar a página'}
+    try{onde=await salvar(nome,r.ano,r.series,f.name)}catch(e){onde='ainda não está gravado: clique em "Salvar no arquivo do simulador"'}
     S.o=D.dims.o.indexOf(nome);S.on=nome;save();refresh();
     let m=`Cenário "${nome}" importado (${r.n.toLocaleString('pt-BR')} linhas, ano ${r.ano}): sell in R$ ${(r.tot.si/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} mi, sell out R$ ${(r.tot.so/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} mi; ${onde}.`;
     if(r.semCod.length)m+=` ${r.semCod.length} código(s) sem cadastro entraram como "(sem cadastro)": ${r.semCod.slice(0,6).join(', ')}.`;
@@ -605,7 +742,8 @@ $('#ibtn').onclick=async()=>{const f=$('#ifile').files[0],nome=$('#iname').value
 $('#ilist').onclick=async e=>{const b=e.target.closest('button[data-rem]');if(!b)return;const n=b.dataset.rem;
   if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.ok='';b.textContent='Remover'},4000);return}
   try{imsg(`Removendo "${n}"…`);await apagar(n);for(const k of Object.keys(E))if(k.startsWith(n+'|'))delete E[k];remCen(n);save();refresh();imsg(`Cenário "${n}" removido.`,'ok')}catch(err){imsg('Não foi possível remover: '+(err&&err.message?err.message:err),'erro')}};
-(async()=>{try{const r=await fetch('data.json');if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0,rd=r.body.getReader();let got=0,ch=[];
+(async()=>{const el=document.getElementById('dados'),t=el&&el.textContent.trim();if(t){try{init(JSON.parse(t));return}catch(e){$('#sub').textContent='Base embutida inválida: '+e.message}}
+  try{const r=await fetch('data.json');if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0,rd=r.body.getReader();let got=0,ch=[];
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('#sub').textContent=`Carregando a base… ${(got/1048576).toFixed(1)} MB${tot?' de '+(tot/1048576).toFixed(1)+' MB':''}`}
   init(JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer())))}catch(e){$('#sub').textContent='Base não carregada';$('#load').hidden=false}})();
 }
